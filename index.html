@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="ELEMENTS DOMINION PROJECT — стратегический проект Rise of Kingdoms. Запуск летом 2027 года.">
+<title>Elements Dominion Project</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#758096;--line:#e8ecf3;--blue:#526df2;--blue2:#7188ff;--soft:#eef1ff;--nav:#111a2c;--green:#1d9b72;--shadow:0 12px 35px rgba(28,43,78,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+.layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:255px;background:var(--nav);color:#fff;padding:27px 18px;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px;border-bottom:1px solid #ffffff17}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8294ff,#465fe5);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 8px 20px #536cf255}
+.brand-name{font-size:13px;font-weight:850;letter-spacing:.08em;line-height:1.35}
+.brand-name span{display:block;color:#9eacd0;font-size:10px;font-weight:600;letter-spacing:.15em;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:.16em;color:#77839d;font-weight:800;padding:25px 12px 10px}
+.nav{display:grid;gap:5px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;color:#aeb8ce;font-size:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:#ffffff12;color:white}
+.nav a.active{box-shadow:inset 3px 0 #8294ff}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.side-bottom{margin-top:auto;padding:17px 12px 4px;color:#77839d;font-size:11px;border-top:1px solid #ffffff17}
+.side-bottom strong{display:block;color:#cbd4e8;font-size:12px;margin-bottom:4px}
+.main{margin-left:255px;min-height:100vh}
+.topbar{height:72px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5.2%;position:sticky;top:0;z-index:8}
+.crumb{font-size:12px;color:var(--muted)}
+.crumb b{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.status{display:flex;align-items:center;gap:8px;color:#65718a;font-size:11px;background:#f2f5fa;padding:8px 12px;border-radius:30px}
+.dot{width:7px;height:7px;border-radius:50%;background:#20b884;box-shadow:0 0 0 4px #20b88420}
+.top-btn,.primary,.secondary{border:0;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750;cursor:pointer;transition:.2s}
+.top-btn{background:var(--soft);color:var(--blue)}
+.top-btn:hover,.secondary:hover{transform:translateY(-2px)}
+.content{max-width:1180px;margin:auto;padding:42px 5.2% 80px}
+.hero{position:relative;overflow:hidden;border-radius:25px;padding:54px 52px;background:linear-gradient(115deg,#18243d 0%,#263d6d 58%,#536df1 120%);color:white;box-shadow:0 22px 50px #263b6a24}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff16;border-radius:50%;pointer-events:none}
+.hero:before{width:420px;height:420px;right:-110px;top:-210px}
+.hero:after{width:300px;height:300px;right:5px;top:-145px}
+.hero-inner{position:relative;z-index:1;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c4ceff;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.eyebrow:before{content:"";width:20px;height:1px;background:#aab8ff}
+.hero h1{font-size:clamp(34px,5vw,57px);line-height:1.08;letter-spacing:-.045em;margin:19px 0 16px}
+.hero h1 span{color:#aab8ff}
+.hero p{color:#d0d8ec;max-width:580px;font-size:14px;margin:0 0 26px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.primary{background:white;color:#24365f;padding:12px 18px}
+.primary:hover{background:#e9edff;transform:translateY(-2px)}
+.secondary{background:#ffffff17;border:1px solid #ffffff35;color:white;padding:11px 17px}
+.countdown{margin-top:25px;padding:17px 18px;border:1px solid #ffffff2b;background:#ffffff12;border-radius:15px;max-width:510px}
+.countdown-label{font-size:10px;letter-spacing:.14em;font-weight:800;color:#c4ceff;text-transform:uppercase;margin-bottom:11px}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.countdown-unit{background:#101b32a8;border:1px solid #ffffff18;border-radius:11px;text-align:center;padding:10px 5px}
+.countdown-unit strong{display:block;font-size:25px;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.countdown-unit span{display:block;margin-top:4px;color:#bdc9e2;font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.countdown-date{font-size:10px;color:#bdc9e2;margin-top:10px}
+.hero-note{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff24;color:#bdc9e2;font-size:11px;display:flex;gap:22px;flex-wrap:wrap}
+.hero-note b{color:white;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 42px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px 21px;box-shadow:0 5px 18px #1c2b4e05}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.stat strong{font-size:22px;letter-spacing:-.03em}
+.stat span{font-size:11px;color:var(--blue);margin-left:6px}
+.section{scroll-margin-top:94px;margin-top:44px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.kicker{color:var(--blue);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:850}
+.section h2{font-size:25px;letter-spacing:-.035em;margin:4px 0 0;line-height:1.25}
+.section-desc{font-size:12px;color:var(--muted);max-width:480px;margin:7px 0 0}
+.tag{font-size:10px;color:#68748b;background:#eef1f7;padding:6px 10px;border-radius:30px;white-space:nowrap}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 5px 18px #1c2b4e05}
+.card h3{margin:0 0 8px;font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:12px}
+.card-icon{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:17px;margin-bottom:15px}
+.roadmap{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.road-item{display:flex;gap:15px;padding:19px;background:white;border:1px solid var(--line);border-radius:15px}
+.road-number{flex:0 0 34px;height:34px;border-radius:11px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-weight:850;font-size:12px}
+.road-item h3{font-size:13px;margin:0 0 5px}
+.road-item p{font-size:11px;color:var(--muted);margin:0}
+.role-card{padding:0;overflow:hidden}
+.role-top{padding:20px 21px 14px;display:flex;justify-content:space-between;align-items:center}
+.role-top h3{margin:0;font-size:17px}
+.role-top span{font-size:10px;font-weight:800;color:var(--blue);background:var(--soft);padding:5px 9px;border-radius:20px}
+.role-body{padding:0 21px 20px}
+.role-body ul{margin:0;padding-left:17px;color:#626e84;font-size:11px}
+.role-body li{padding:4px 0}
+.role-body li::marker{color:var(--blue)}
+.requirement-note{margin-top:15px;background:#f4f6fb;border-radius:12px;padding:13px 15px;font-size:11px;color:#69758b}
+.rule-list{display:grid;gap:9px}
+.rule{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;background:white;border:1px solid var(--line);border-radius:13px}
+.rule-icon{width:30px;height:30px;border-radius:10px;background:#f0f3fa;display:grid;place-items:center;flex:0 0 30px}
+.rule h3{font-size:12px;margin:0 0 3px}
+.rule p{font-size:11px;color:var(--muted);margin:0}
+.bank-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.bank-card{background:linear-gradient(145deg,#fff,#f8f9ff);border:1px solid var(--line);border-radius:17px;padding:22px}
+.bank-card .card-icon{background:#eaf0ff}
+.bank-card h3{margin:0 0 7px;font-size:15px}
+.bank-card p{margin:0;color:var(--muted);font-size:11px}
+.bank-card small{display:block;margin-top:14px;color:#526df2;font-weight:750;font-size:10px}
+.notice{margin-top:17px;padding:16px 18px;border:1px solid #e6eaff;background:#f0f3ff;border-radius:13px;color:#59678c;font-size:11px}
+.contact{background:#17243e;color:white;border-radius:19px;padding:27px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.contact h3{margin:0 0 5px;font-size:18px}
+.contact p{margin:0;color:#b9c5df;font-size:11px}
+.contact button{background:#fff;color:#25365d;border:0;border-radius:10px;padding:11px 15px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.footer{padding:28px 0 0;color:#8993a6;font-size:10px;text-align:center}
+.mobile-menu{display:none;background:none;border:0;font-size:22px;color:var(--ink);cursor:pointer}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#17243e;color:white;padding:10px 16px;border-radius:10px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.sidebar{width:220px}.main{margin-left:220px}.hero{padding:42px 34px}.content{padding-left:4%;padding-right:4%}}
+@media(max-width:680px){.sidebar{transform:translateX(-100%);transition:.25s;width:270px;box-shadow:20px 0 50px #0002}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{height:62px;padding:0 18px}.crumb{font-size:11px}.status{display:none}.content{padding:23px 16px 55px}.hero{padding:34px 24px;border-radius:19px}.hero h1{font-size:37px}.hero p{font-size:13px}.hero-note{gap:12px}.stats{gap:8px;margin:13px 0 34px}.stat{padding:14px 12px;border-radius:13px}.stat strong{font-size:18px}.stat small{font-size:9px}.stat span{display:block;margin:2px 0 0;font-size:9px}.grid-2,.roadmap,.bank-grid{grid-template-columns:1fr}.section{margin-top:34px}.section h2{font-size:22px}.section-head{align-items:flex-start}.tag{display:none}.card{padding:18px}.contact{align-items:flex-start;flex-direction:column}.contact button{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">E</div><div class="brand-name">ELEMENTS DOMINION<span>PROJECT · ROK</span></div></div>
+  <div class="nav-label">НАВИГАЦИЯ</div>
+  <nav class="nav">
+    <a class="active" href="#home"><span class="nav-icon">⌂</span>Главная</a>
+    <a href="#about"><span class="nav-icon">◈</span>О проекте</a>
+    <a href="#roadmap"><span class="nav-icon">▤</span>Дорожная карта</a>
+    <a href="#leadership"><span class="nav-icon">♙</span>Руководство R4–R5</a>
+    <a href="#banks"><span class="nav-icon">◉</span>Банки проекта</a>
+    <a href="#rules"><span class="nav-icon">☷</span>Правила</a>
+  </nav>
+  <div class="side-bottom"><strong>ELEMENTS DOMINION</strong>Стратегия. Единство. Результат.<br>© 2027 Project community</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn" aria-label="Открыть меню">☰</button><div class="crumb">Проект <span style="color:#c1c8d5">/</span> <b id="crumbName">Главная</b></div></div>
+  <div class="top-actions"><div class="status"><i class="dot"></i> Подготовка к запуску</div><button class="top-btn" onclick="document.querySelector('#about').scrollIntoView()">О проекте ↗</button></div>
+</header>
+<div class="content">
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">RISE OF KINGDOMS · COMMUNITY PROJECT</div>
+    <h1>Создаём проект.<br><span>Формируем историю.</span></h1>
+    <p>ELEMENTS DOMINION — масштабный стратегический проект, объединяющий активных игроков, сильные альянсы и единую систему управления.</p>
+    <div class="hero-buttons"><a class="primary" href="#about">Изучить проект&nbsp; →</a><a class="secondary" href="#leadership">Стать частью руководства</a></div>
+    <div class="countdown" aria-live="polite">
+      <div class="countdown-label">До запуска проекта осталось</div>
+      <div class="countdown-grid" id="countdown">
+        <div class="countdown-unit"><strong id="cdDays">—</strong><span>Дней</span></div>
+        <div class="countdown-unit"><strong id="cdHours">—</strong><span>Часов</span></div>
+        <div class="countdown-unit"><strong id="cdMinutes">—</strong><span>Минут</span></div>
+        <div class="countdown-unit"><strong id="cdSeconds">—</strong><span>Секунд</span></div>
+      </div>
+      <div class="countdown-date">Планируемая дата запуска: 1 июля 2027 года</div>
+    </div>
+    <div class="hero-note"><div><b>1 ИЮЛЯ 2027</b><br>Планируемый запуск</div><div><b>TOP 1–TOP 6</b><br>Цель в целевом KD</div><div><b>ЕДИНАЯ СИСТЕМА</b><br>Организация альянсов</div></div>
+  </div>
+</section>
+<div class="stats">
+  <div class="stat"><small>Планируемый запуск</small><strong>Лето 2027</strong><span>Подготовка</span></div>
+  <div class="stat"><small>Стратегическая цель</small><strong>TOP 1–6</strong><span>В целевом KD</span></div>
+  <div class="stat"><small>Приоритет проекта</small><strong>Командная работа</strong><span>Единое развитие</span></div>
+</div><section class="section" id="about">
+  <div class="section-head">
+    <div>
+      <div class="kicker">01 · ABOUT</div>
+      <h2>О проекте</h2>
+      <p class="section-desc">Основная информация о концепции, целях и принципах ELEMENTS DOMINION.</p>
+    </div>
+    <span class="tag">Информация</span>
+  </div>
+
+  <div class="grid-2">
+    <article class="card">
+      <div class="card-icon">◈</div>
+      <h3>Концепция проекта</h3>
+      <p>ELEMENTS DOMINION — стратегический проект в Rise of Kingdoms, направленный на создание организованного игрового сообщества с сильным руководством, активными участниками и эффективной системой управления.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">⚔</div>
+      <h3>Наши цели</h3>
+      <p>Создать сильную структуру альянсов, обеспечить стабильное развитие участников, организовать совместные игровые активности и добиться высоких результатов в целевом королевстве.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">♙</div>
+      <h3>Команда управления</h3>
+      <p>Руководство проекта отвечает за организацию, дипломатию, рекрутинг, строительство, развитие участников и координацию игровых процессов.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">✦</div>
+      <h3>Наши принципы</h3>
+      <p>Дисциплина, взаимное уважение, ответственность, активность и командная работа. Каждый участник вносит вклад в общее развитие.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="section-head">
+    <div>
+      <div class="kicker">02 · ROADMAP</div>
+      <h2>Дорожная карта</h2>
+      <p class="section-desc">Основные этапы подготовки и развития проекта.</p>
+    </div>
+    <span class="tag">План развития</span>
+  </div>
+
+  <div class="roadmap">
+    <article class="road-item">
+      <div class="road-number">01</div>
+      <div>
+        <h3>Формирование руководства</h3>
+        <p>Подбор ответственных участников, распределение должностей и создание управленческой структуры.</p>
+      </div>
+    </article>
+
+    <article class="road-item">
+      <div class="road-number">02</div>
+      <div>
+        <h3>Подготовка инфраструктуры</h3>
+        <p>Создание Discord-сервера, разработка документации, правил и внутренних систем проекта.</p>
+      </div>
+    </article>
+
+    <article class="road-item">
+      <div class="road-number">03</div>
+      <div>
+        <h3>Набор участников</h3>
+        <p>Поиск активных игроков, формирование состава и распределение участников по направлениям.</p>
+      </div>
+    </article>
+
+    <article class="road-item">
+      <div class="road-number">04</div>
+      <div>
+        <h3>Организация альянсов</h3>
+        <p>Формирование альянсов, назначение руководителей и подготовка общей системы взаимодействия.</p>
+      </div>
+    </article>
+
+    <article class="road-item">
+      <div class="road-number">05</div>
+      <div>
+        <h3>Подготовка к старту</h3>
+        <p>Проверка готовности состава, согласование планов и окончательная координация руководства.</p>
+      </div>
+    </article>
+
+    <article class="road-item">
+      <div class="road-number">06</div>
+      <div>
+        <h3>Запуск проекта</h3>
+        <p>Планируемая дата запуска — 1 июля 2027 года. Начало реализации общей стратегии.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="leadership">
+  <div class="section-head">
+    <div>
+      <div class="kicker">03 · LEADERSHIP</div>
+      <h2>Руководство R4–R5</h2>
+      <p class="section-desc">Система управления и основные требования к кандидатам.</p>
+    </div>
+    <span class="tag">Старший состав</span>
+  </div>
+
+  <div class="grid-2">
+    <article class="card role-card">
+      <div class="role-top">
+        <h3>R5 — Руководитель</h3>
+        <span>Высший состав</span>
+      </div>
+      <div class="role-body">
+        <ul>
+          <li>Общее управление альянсом.</li>
+          <li>Разработка стратегии развития.</li>
+          <li>Контроль работы R4.</li>
+          <li>Принятие ключевых решений.</li>
+          <li>Координация дипломатии и взаимодействия.</li>
+          <li>Контроль выполнения поставленных задач.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card role-card">
+      <div class="role-top">
+        <h3>R4 — Старший офицер</h3>
+        <span>Старший состав</span>
+      </div>
+      <div class="role-body">
+        <ul>
+          <li>Ответственность за отдельное направление.</li>
+          <li>Организация работы участников.</li>
+          <li>Контроль активности и дисциплины.</li>
+          <li>Выполнение поручений руководства.</li>
+          <li>Подготовка отчётов о проделанной работе.</li>
+          <li>Помощь в развитии альянса.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="requirement-note">
+    <strong>Требования к кандидатам:</strong> ответственность, активность, умение работать в команде, грамотная коммуникация, готовность выполнять обязанности и выделять время на развитие проекта.
+  </div>
+
+  <div style="margin-top:17px" class="contact">
+    <div>
+      <h3>Хочешь попасть в руководство?</h3>
+      <p>Свяжись с администрацией проекта в Discord.</p>
+    </div>
+    <button onclick="copyDiscord()">Скопировать Discord ID</button>
+  </div>
+</section>
+
+<section class="section" id="banks">
+  <div class="section-head">
+    <div>
+      <div class="kicker">04 · BANK SYSTEM</div>
+      <h2>Банки проекта</h2>
+      <p class="section-desc">Система поддержки и распределения игровых ресурсов.</p>
+    </div>
+    <span class="tag">Экономика</span>
+  </div>
+
+  <div class="bank-grid">
+    <article class="bank-card">
+      <div class="card-icon">◈</div>
+      <h3>F2P Bank</h3>
+      <p>Банк для поддержки игроков без доната. Предназначен для помощи в развитии аккаунтов и обеспечения участников необходимыми ресурсами.</p>
+      <small>ПОДДЕРЖКА F2P-УЧАСТНИКОВ</small>
+    </article>
+
+    <article class="bank-card">
+      <div class="card-icon">▣</div>
+      <h3>RSS Bank</h3>
+      <p>Ресурсный банк проекта. Предназначен для сбора, хранения и распределения ресурсов в соответствии с потребностями и задачами альянсов.</p>
+      <small>УПРАВЛЕНИЕ РЕСУРСАМИ</small>
+    </article>
+  </div>
+
+  <div class="notice">
+    <strong>Важно:</strong> порядок выдачи ресурсов, требования к участникам и условия получения помощи определяются руководством проекта.
+  </div>
+</section><section class="section" id="rules">
+  <div class="section-head">
+    <div>
+      <div class="kicker">05 · PROJECT RULES</div>
+      <h2>Правила проекта</h2>
+      <p class="section-desc">Основные положения, обязательные для всех участников сообщества.</p>
+    </div>
+    <span class="tag">Регламент</span>
+  </div>
+
+  <div class="rule-list">
+    <article class="rule">
+      <div class="rule-icon">01</div>
+      <div>
+        <h3>Уважение участников</h3>
+        <p>Запрещены оскорбления, провокации, травля и намеренное создание конфликтов.</p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <div class="rule-icon">02</div>
+      <div>
+        <h3>Соблюдение дисциплины</h3>
+        <p>Каждый участник обязан соблюдать установленные правила и выполнять согласованные требования руководства.</p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <div class="rule-icon">03</div>
+      <div>
+        <h3>Ответственность за обязанности</h3>
+        <p>Участники руководящего состава должны ответственно относиться к своим должностям и своевременно выполнять задачи.</p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <div class="rule-icon">04</div>
+      <div>
+        <h3>Командная работа</h3>
+        <p>Решения и действия должны быть направлены на общее развитие проекта, а не на личную выгоду.</p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <div class="rule-icon">05</div>
+      <div>
+        <h3>Конфиденциальность</h3>
+        <p>Внутренняя информация, документы и решения руководства не должны распространяться без разрешения.</p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <div class="rule-icon">06</div>
+      <div>
+        <h3>Активность</h3>
+        <p>Участники должны поддерживать необходимый уровень активности и заранее сообщать о длительном отсутствии.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="contact">
+    <div>
+      <h3>ELEMENTS DOMINION PROJECT</h3>
+      <p>Объединяем игроков. Строим стратегию. Достигаем большего.</p>
+    </div>
+    <button onclick="copyDiscord()">Связаться с руководством</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>ELEMENTS DOMINION PROJECT © 2027</div>
+  <div style="margin-top:5px">Community project · Rise of Kingdoms</div>
+</footer>
+
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast">Скопировано!</div>
+
+<script>
+const DISCORD_ID = "1235677984653053995";
+
+// Таймер до запуска проекта
+const launchDate = new Date("2027-07-01T00:00:00");
+
+function updateCountdown() {
+  const now = new Date();
+  const difference = launchDate.getTime() - now.getTime();
+
+  const days = document.getElementById("cdDays");
+  const hours = document.getElementById("cdHours");
+  const minutes = document.getElementById("cdMinutes");
+  const seconds = document.getElementById("cdSeconds");
+
+  if (difference <= 0) {
+    days.textContent = "0";
+    hours.textContent = "00";
+    minutes.textContent = "00";
+    seconds.textContent = "00";
+
+    document.querySelector(".countdown-label").textContent =
+      "Проект должен был запуститься!";
+
+    return;
+  }
+
+  const totalSeconds = Math.floor(difference / 1000);
+
+  const d = Math.floor(totalSeconds / 86400);
+  const h = Math.floor((totalSeconds % 86400) / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+
+  days.textContent = d;
+  hours.textContent = String(h).padStart(2, "0");
+  minutes.textContent = String(m).padStart(2, "0");
+  seconds.textContent = String(s).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Копирование Discord ID
+function copyDiscord() {
+  navigator.clipboard.writeText(DISCORD_ID)
+    .then(() => showToast("Discord ID скопирован!"))
+    .catch(() => showToast("Не удалось скопировать ID"));
+}
+
+// Уведомление
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+// Мобильное меню
+const sidebar = document.getElementById("sidebar");
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+});
+
+// Закрытие меню после перехода
+document.querySelectorAll(".nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+  });
+});
+
+// Подсветка активного раздела
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav a");
+
+function updateNavigation() {
+  let current = "home";
+
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+
+    if (top <= 160) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + current
+    );
+  });
+
+  const activeLink = document.querySelector(
+    '.nav a[href="#' + current + '"]'
+  );
+
+  if (activeLink) {
+    document.getElementById("crumbName").textContent =
+      activeLink.textContent.trim();
+  }
+}
+
+window.addEventListener("scroll", updateNavigation);
+updateNavigation();
+</script>
+
+</body>
+</html>
